@@ -1,0 +1,162 @@
+:root {
+  --shiraai: #D9EAEF;      /* 白藍 */
+  --shiraai-deep: #2B5B68; /* 白藍（濃） */
+  --nibi: #3A3D3E;         /* 鈍色 */
+  --muted: #6b7275;
+  --line: #c9d6da;
+  --bg: #f4f8f9;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--nibi);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--shiraai-deep);
+}
+
+/* タブ */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--shiraai);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--shiraai-deep);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--shiraai-deep);
+  color: #fff;
+}
+
+/* 入力欄 */
+.fields { display: flex; flex-direction: column; gap: 10px; }
+.field[hidden] { display: none; }
+.label {
+  display: block;
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0 8px 0 14px;
+}
+.input-wrap:focus-within { border-color: var(--shiraai-deep); }
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 1.6rem; /* 16px以上でiOSのズームを防ぐ */
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--nibi);
+}
+.unit {
+  width: 5.4rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* mL / L 切替 */
+.seg {
+  display: flex;
+  width: 5.4rem;
+  background: var(--shiraai);
+  border-radius: 8px;
+  padding: 3px;
+}
+.seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 7px 0;
+  border-radius: 6px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--shiraai-deep);
+}
+.seg button[aria-pressed="true"] { background: var(--shiraai-deep); color: #fff; }
+
+/* 倍率ワンタップ */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.chips button {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 0;
+  font-size: .95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--nibi);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--shiraai-deep);
+  border-color: var(--shiraai-deep);
+  color: #fff;
+}
+
+/* 結果 */
+.result {
+  background: var(--shiraai);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+}
+.result-label { font-size: .9rem; color: var(--shiraai-deep); font-weight: 600; }
+.result-main {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--nibi);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  word-break: break-all;
+}
+.result-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
